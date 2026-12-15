@@ -29,34 +29,22 @@ def solve():
     n = num()
     a = arr()
     ans = 0
-    count = {}      
-    last = {}       
-    s = 0           
-    l = 0          
-    removed = 0     
+    count = defaultdict(int)  # count[v] = valid start indices holding value v
+    last = {}                 # last index where each value appeared
+    s = 0                     # a[s..j] has all distinct values
+    removed = 0               # starts below this index are no longer counted
 
     for j in range(n):
-        ans += count.get(a[j], 0)
-        count[a[j]] = count.get(a[j], 0) + 1
+        ans += count[a[j]]
+        count[a[j]] += 1
 
-        if a[j] in last and last[a[j]] >= s:
+        if last.get(a[j], -1) >= s:
             s = last[a[j]] + 1
         last[a[j]] = j
 
-        l = max(s - 1, 0)
-        while removed < l:
+        lo = max(s - 1, 0)
+        while removed < lo:
             count[a[removed]] -= 1
             removed += 1
 
-    # for i in range(n):
-    #     seen = set()
-    #     for j in range(i + 1, n):
-    #         if a[j] == a[i]:
-    #             ans += 1
-    #         if a[j] in seen:
-    #             break
-    #         seen.add(a[j])
     print(ans)
-
-for _ in range(test_cases()):
-    solve()
