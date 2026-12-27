@@ -19,7 +19,6 @@ num, arr, word = intinput, listinput, strinput
 words = lambda: input().split()
 
 yn = lambda c: "YES" if c else "NO"
-
 RANDOM = randint(1, 2**32 - 1)
 xor = lambda x: x ^ RANDOM
 
@@ -28,7 +27,6 @@ test_cases = lambda d=0: intinput() if d == 0 else d
 def solve():
     n, k = mapinput()
     word = input().strip()
-    
     suffix = [0] * (n + 1)
     
     for i in range(n - 1, -1, -1):
@@ -40,7 +38,7 @@ def solve():
     for i in range(n - 1):
         if i > 0:
             cnt += (word[i - 1] == 'o')
-    
+
         costw = 0 if word[i] == 'w' else 1
         costl = 0 if suffix[i + 1] > 0 else 1
         rem = k - costw - costl
@@ -51,7 +49,6 @@ def solve():
     
         if v > 0:
             res = max(res, v + 2)
-    
     print(res)
     
 
